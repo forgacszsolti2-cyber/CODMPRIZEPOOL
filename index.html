@@ -1,12 +1,96 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CODM Tournament</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
+"use client";
+
+import { useState } from "react"; import { motion } from "framer-motion";
+
+export default function CodmEsportsPlatform() { const [selected, setSelected] = useState(null);
+
+const tournaments = [ { id: 1, name: "Heti 1v1 Shipment Sniper", fee: "5€", schedule: "Heti", format: "1v1 Sniper", rules: "Shipment map only, sniper only", prizeSplit: "1. 50% / 2. 25% / 3. 15%" }, { id: 2, name: "Heti S&D Bajnokság", fee: "5€", schedule: "Heti", format: "Search & Destroy", rules: "Nincs külön szabály, ranked szabályok", prizeSplit: "1. 50% / 2. 25% / 3. 15%" }, { id: 3, name: "Havi Scrim Bajnokság", fee: "5€", schedule: "Havi", format: "Scrim (Champ Rules)", rules: "Championship szabályok szerint", prizeSplit: "1. 50% / 2. 25% / 3. 15%" } ];
+
+return ( <div className="min-h-screen text-white relative overflow-hidden">
+
+{/* Background */}
+  <div className="absolute inset-0 bg-gradient-to-br from-black via-purple-900 to-black animate-pulse" />
+  <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_20%_20%,#7c3aed,transparent_40%),radial-gradient(circle_at_80%_80%,#06b6d4,transparent_40%)]" />
+
+  <div className="relative z-10 p-6">
+
+    {/* Header */}
+    <motion.h1
+      initial={{ opacity: 0, y: -20 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="text-5xl font-bold text-center mb-2"
+    >
+      CODM Esports Arena
+    </motion.h1>
+
+    <p className="text-center text-gray-300 mb-10">
+      Heti & havi versenyek • Fix prize pool rendszer • 5€ nevezés
+    </p>
+
+    {/* Tournament Cards */}
+    <div className="grid md:grid-cols-3 gap-6">
+      {tournaments.map((t, i) => (
+        <motion.div
+          key={t.id}
+          whileHover={{ scale: 1.05 }}
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: i * 0.1 }}
+          className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-6 shadow-xl cursor-pointer"
+          onClick={() => setSelected(t)}
+        >
+          <h2 className="text-2xl font-bold mb-2">{t.name}</h2>
+
+          <p className="text-gray-300 text-sm mb-2">📅 {t.schedule}</p>
+          <p className="text-gray-300 text-sm mb-2">🎮 {t.format}</p>
+          <p className="text-gray-300 text-sm mb-2">📜 {t.rules}</p>
+
+          <div className="flex justify-between text-sm mt-3">
+            <span>Belépő: <b>{t.fee}</b></span>
+          </div>
+
+          <p className="text-xs text-gray-400 mt-2">🏆 {t.prizeSplit}</p>
+
+          <button className="mt-4 w-full py-2 rounded-xl bg-gradient-to-r from-purple-600 to-blue-500 hover:opacity-80">
+            Nevezés
+          </button>
+        </motion.div>
+      ))}
+    </div>
+
+    {/* Modal */}
+    {selected && (
+      <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+        <motion.div
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          className="bg-gray-900 p-6 rounded-2xl w-96 border border-white/20"
+        >
+          <h2 className="text-2xl font-bold mb-2">{selected.name}</h2>
+          <p className="text-gray-300 mb-4">Verseny regisztráció</p>
+
+          <input className="w-full p-2 mb-2 rounded bg-black/50 border border-white/10" placeholder="CODM név" />
+          <input className="w-full p-2 mb-4 rounded bg-black/50 border border-white/10" placeholder="Email" />
+
+          <button className="w-full py-2 bg-green-500 rounded-xl mb-2">
+            5€ befizetés & nevezés
+          </button>
+
+          <button
+            onClick={() => setSelected(null)}
+            className="w-full py-2 bg-red-500 rounded-xl"
+          >
+            Bezárás
+          </button>
+        </motion.div>
+      </div>
+    )}
+
+    <div className="text-center mt-20 text-gray-400 text-sm">
+      © 2026 CODM Esports Platform
+    </div>
+
+  </div>
+</div>
+
+); }
